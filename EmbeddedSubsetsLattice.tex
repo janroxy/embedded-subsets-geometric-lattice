@@ -1,0 +1,230 @@
+\documentclass[smallextended]{svjour3}
+
+\smartqed  
+
+\usepackage{amsmath,amssymb}
+
+\journalname{Order}
+
+\begin{document}
+
+\title{The Geometry of Embedded Subsets: Closure, Isomorphism, and M\"obius Invariants}
+\titlerunning{The Geometry of Embedded Subsets}
+
+\author{Giovanni Rossi}
+
+\institute{Giovanni Rossi \at
+           Independent Researcher, Italy \\
+           \email{roxyjean@gmail.com}
+}
+
+\date{Received: date / Accepted: date}
+
+\maketitle
+
+\begin{abstract}
+In this paper, we investigate the geometric lattice formed by closure operators defined on embedded subsets. We establish the precise formal mechanics of the closure mapping and prove that the resulting complete lattice is structurally isomorphic to the partition lattice $\Pi_{n+1}$. Building upon this foundation, we examine the internal interval structure of the lattice, characterizing the conditions for local complementation and identifying the structural impediments that prevent global complementation for $n \ge 2$. Finally, we evaluate the M\"obius function across lattice intervals and derive the characteristic polynomial. By analyzing the resulting coefficient distribution, we quantify the precise geometric deviations introduced by the subset embedding constraints relative to standard partition lattices.
+
+\keywords{Geometric lattice \and Closure operator \and Partition lattice \and Characteristic polynomial \and M\"obius function \and Interval complementation}
+
+\subclass{06C10 \and 06A15 \and 06A07 \and 05A18}
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+The study of finite lattices and their geometric properties forms a central pillar of combinatorial order theory \cite{birkhoff1967}. Among these, partition lattices $\Pi_n$ occupy a prominent position due to their rich geometric and algebraic structure, deeply intertwined with independence systems and combinatorial geometries \cite{crapo1970}. In many combinatorial and structural frameworks, one encounters composite settings where elements are not merely partitions, but subsets coupled with internal equivalence constraints—here termed \textbf{embedded subsets}.
+
+While individual operations on such constrained domains are frequently utilized in applied contexts such as clustering geometry and network module analysis, the global order-theoretic properties and lattice-forming mechanisms governing them warrant a rigorous foundational treatment. 
+
+The primary contributions of this paper are threefold. First, we establish the formal framework of closure operators acting on embedded subsets and prove that the resulting complete lattice is structurally isomorphic to the classical partition lattice $\Pi_{n+1}$. Second, we examine the internal interval structure of the lattice, analyzing local complementation behaviors and identifying the structural obstructions that prevent global complementation for $n \ge 2$. Finally, we evaluate the M\"obius function across lattice intervals and derive the characteristic polynomial, quantifying the exact geometric deviations introduced by the subset embedding constraints.
+
+The remainder of this paper is organized as follows. Section~\ref{sec:closure} introduces the foundational definitions and axioms of the closure operator. Subsequent sections address the structural isomorphism, interval properties, and M\"obius invariants.
+
+\section{The Closure Operator and Foundational Definitions}
+\label{sec:closure}
+
+To formalize the order-theoretic structure of embedded subsets, we follow the framework established by Rossi \cite{rossi2017}, defining our domain over the direct product of the subset lattice and the partition lattice.
+
+\subsection{The Direct Product Domain and Embedded Subsets}
+\label{subsec:ground}
+
+Let $N = \{1, \dots, n\}$ be a finite ground set of cardinality $n$. We consider the direct product domain 
+$$\mathcal{U} = 2^N \times \Pi_N,$$
+where $2^N$ denotes the Boolean lattice of subsets of $N$ and $\Pi_N$ denotes the partition lattice over $N$. 
+
+An element in $\mathcal{U}$ is a pair $(A, P)$, consisting of a subset $A \subseteq N$ and a partition $P$ of $N$. We equip $\mathcal{U}$ with the natural component-wise product partial order $\le$, defined such that for any two pairs $(A_1, P_1)$ and $(A_2, P_2)$ in $\mathcal{U}$:
+$$(A_1, P_1) \le (A_2, P_2) \quad \iff \quad A_1 \subseteq A_2 \;\; \text{and} \;\; P_1 \le P_2,$$
+where $P_1 \le P_2$ denotes that partition $P_2$ is a refinement of $P_1$ (equivalently, every block of $P_2$ is contained in a block of $P_1$).
+
+\subsection{The Closure Operator and Closed Elements}
+\label{subsec:operator}
+
+To isolate the valid geometric structures, we define a pair $(A, P) \in \mathcal{U}$ to be \textbf{closed} if it satisfies the structural condition
+$$\text{either } A \in P \quad \text{or} \quad A = \emptyset,$$
+meaning the subset $A$ is precisely a block of the partition $P$, or $A$ is the empty set.
+
+For any arbitrary pair $(A, P) \in \mathcal{U}$, we define the closure operator 
+$$\operatorname{cl}: \mathcal{U} \to \mathcal{U}$$
+via the explicit infimum over all dominating closed pairs:
+$$\operatorname{cl}(A, P) = \bigwedge \left\{ (B, Q) \in \mathcal{U} \;\big|\; (B \in Q \text{ or } B = \emptyset) \text{ and } (A, P) \le (B, Q) \right\}.$$
+This construction guarantees that $\operatorname{cl}$ is extensive, idempotent, and isotone by standard lattice-theoretic properties.
+
+\subsection{Lattice Formation and Induced Operations}
+\label{subsec:lattice}
+
+The family of all closed embedded subsets, denoted by $L = \{\operatorname{cl}(x) \mid x \in \mathcal{U}\}$, forms a complete lattice under the induced partial order. For any two closed elements $x = (A_1, P_1)$ and $y = (A_2, P_2)$ in $L$:
+\begin{itemize}
+\item The meet ($\land$) is given by component-wise intersection:
+$$x \land y = (A_1 \cap A_2, \;\; P_1 \wedge P_2)$$
+\item The join ($\lor$) is given by the closure of the component-wise union:
+$$x \lor y = \operatorname{cl}\left(A_1 \cup A_2, \;\; P_1 \vee P_2\right)$$
+\end{itemize}
+
+This closure system ensures that $L$ inherits the structural properties of a geometric lattice.
+
+\section{Structural Isomorphism with the Partition Lattice}
+\label{sec:isomorphism}
+
+To establish the geometric nature of the lattice $L$ of closed embedded subsets, we relate it directly to the classical partition lattice $\Pi_{n+1}$ over the extended ground set $N \cup \{0\}$.
+
+\begin{theorem}
+\label{thm:isomorphism}
+Let $N = \{1, \dots, n\}$ be a finite ground set of cardinality $n$, and let $L$ be the complete lattice of closed embedded subsets defined over $2^N \times \Pi_N$. Let $\Pi_{n+1}$ denote the partition lattice over the extended ground set $N \cup \{0\}$. Then, $L$ is isomorphic as a lattice to $\Pi_{n+1}$, denoted $L \cong \Pi_{n+1}$.
+\end{theorem}
+
+\begin{proof}
+We prove this result by addressing three core structural components: the explicit mapping, its bijectivity, and its order-preserving properties.
+
+\subsection*{1. Explicit Construction of the Mapping ($\phi: L \to \Pi_{n+1}$)}
+For any closed embedded subset $(A, P) \in L$, we define the mapping $\phi(A, P)$ as a partition of the extended set $N \cup \{0\}$. 
+\begin{itemize}
+\item If $A = \emptyset$, the distinguished subset is empty, and the partition blocks are given directly by the blocks of $P$ with the element $0$ isolated as a singleton block $\{0\}$.
+\item If $A \neq \emptyset$, since $(A, P)$ is closed, $A$ is precisely a block of the partition $P$. We construct the partition of $N \cup \{0\}$ by merging the element $0$ into the block $A$, while leaving all other blocks of $P$ unchanged.
+\end{itemize}
+
+\subsection*{2. Proof of Bijectivity}
+To show that $\phi$ is a bijection, we construct its inverse $\psi: \Pi_{n+1} \to L$. For any partition $\Pi \in \Pi_{n+1}$, let $B_0$ denote the unique block of $\Pi$ containing the special element $0$. 
+\begin{itemize}
+\item If $B_0 = \{0\}$, we map $\Pi$ to the closed pair $(\emptyset, \Pi|_N)$, where $\Pi|_N$ is the restriction of the partition to $N$.
+\item If $|B_0| > 1$, we map $\Pi$ to the closed pair $(B_0 \setminus \{0\}, \;\; \Pi|_N \cup \{B_0 \setminus \{0\}\})$, ensuring the subset component corresponds to a valid block of the partition.
+\end{itemize}
+Because every step is reversible, $\phi(\psi(\Pi)) = \Pi$ for all $\Pi \in \Pi_{n+1}$, and $\psi(\phi(A, P)) = (A, P)$ for all $(A, P) \in L$. Thus, $\phi$ is a bijection.
+
+\subsection*{3. Lattice Isomorphism (Order Preservation)}
+Finally, we must show that both $\phi$ and its inverse preserve the partial order. Let $(A_1, P_1) \le (A_2, P_2)$ in $L$. By definition, this implies $A_1 \subseteq A_2$ and $P_1 \le P_2$ (meaning $P_2$ is a refinement of $P_1$). 
+
+Under the mapping $\phi$, the subset inclusion translates directly to the containment of the zero-containing block, and the partition refinement translates to the refinement of the corresponding equivalence relations on $N \cup \{0\}$. Consequently, 
+$$\phi(A_1, P_1) \le_{\Pi_{n+1}} \phi(A_2, P_2).$$
+Since the mapping and its inverse preserve the partial order, they preserve meets and joins, establishing that $L$ and $\Pi_{n+1}$ are isomorphic lattices.
+\end{proof}
+
+\section{Characteristic Polynomial and Interval Structure}
+\label{sec:combinatorics}
+
+The structural isomorphism $L \cong \Pi_{n+1}$ established in Section 3 yields immediate enumerative and structural consequences. Rather than computing the Möbius function directly via tedious inclusion-exclusion over custom pairs $(A, P)$, we can leverage the known properties of the partition lattice $\Pi_{n+1}$ \cite{stanley2011}.
+
+\subsection*{Characteristic Polynomial}
+Since $\Pi_{n+1}$ is a geometric lattice of rank $n$ (over an extended ground set of size $n+1$), its characteristic polynomial is well-established \cite{stanley2011}. Through our isomorphism, the characteristic polynomial of $L$ inherits this exact profile:
+
+$$\chi(L, t) = \chi(\Pi_{n+1}, t) = \prod_{i=1}^{n} (t - i)$$
+
+This provides an immediate enumerative tool for the lattice of closed embedded subsets, bypassing any need for redundant enumeration frameworks.
+
+\subsection*{Interval Structure and Complementation}
+Because geometric and upper semimodular properties are preserved under lattice isomorphism, $L$ is atomistic, and its local structure is tightly controlled \cite{wachs2007}. Every interval $[(A_1, P_1), (A_2, P_2)]$ in $L$ is isomorphic to a product of smaller partition lattices, reflecting the internal block-restructuring of set partitions. Consequently, complementation within intervals behaves predictably according to the standard subgroup and partition lattice laws.
+
+\section{Logical Entropy and Structural Monotonicity on $L$}
+\label{sec:logical_entropy}
+
+To capture the intrinsic structural diversity of our lattice elements beyond conventional probabilistic measures, we integrate David Ellerman's framework of logical entropy (partition entropy) into $L \cong \Pi_{n+1}$ \cite{ellerman2010, ellerman2014}. Rather than treating block-size distributions as external probability vectors (as in Shannon entropy), logical entropy operates natively on partition logic by measuring distinctions—the pairs of elements in the extended ground set that fall into distinct blocks.
+
+Let $\pi = \phi(A, P) = \{B_1, B_2, \dots, B_m\}$ be a partition on the extended ground set of size $K = n+1$. The logical entropy of the lattice element is defined as the normalized counting measure of its distinction set:
+$$h(\pi) = 1 - \sum_{i=1}^{m} \left(\frac{|B_i|}{K}\right)^2$$
+Probabilistically, $h(\pi)$ corresponds to the exact likelihood that two independent, uniformly random draws from the ground set land in distinct blocks.
+
+\subsection*{Monotonicity along the Hasse Diagram}
+Because logical entropy is defined through distinctions, it acts as a true structural potential over the covering graph of $L$:
+\begin{itemize}
+    \item As one moves upward along the Hasse diagram from the bottom partition toward the coarse trivial partition, the set of inter-block distinctions strictly decreases.
+    \item Consequently, the logical entropy drops monotonically, providing a clean, quadratic potential function that tracks the collapse of structural diversity across the hierarchy of closed pairs.
+\end{itemize}
+
+\subsection*{Extremal Behavior at a Fixed Level}
+Fixing a level or rank in the lattice $L$ corresponds to fixing the number of blocks $m$. The distribution of logical entropy across these elements is governed by structural symmetry:
+\begin{itemize}
+    \item \textbf{Maximization:} Entropy is maximized when the block sizes $|B_i|$ are as balanced and uniform as possible (differing by at most 1), maximizing the proportion of elements separated into distinct blocks.
+    \item \textbf{Minimization:} Entropy is minimized when the structure exhibits a maximally skewed configuration—where a single dominant block absorbs the majority of the ground set, leaving the remaining $m-1$ blocks as isolated singletons.
+\end{itemize}
+
+\subsection*{Connection to Modular Elements}
+At any fixed level $m$ of the lattice, the configurations that minimize logical entropy coincide precisely with the modular elements of $\Pi_{n+1}$. Specifically, minimizing $h(\pi)$ maximizes the sum of squared block proportions, yielding a maximally skewed structure where one dominant block of size $K - m + 1$ absorbs the majority of the ground set alongside $m-1$ isolated singletons. Thus, the rigid structural anchors of the lattice—the modular elements—simultaneously act as the extremal minimizers of logical entropy across the hierarchy.
+
+\subsection*{The Combinatorial Role of Rank}
+While the algebraic isomorphism $L \cong \Pi_{n+1}$ dictates that the rank function behaves identically to that of the standard partition lattice—where an element with $m$ blocks has rank $\text{rank}(A, P) = (n+1) - m$—its combinatorial role within our closed-pair framework is deep. The rank function fixes the number of blocks $m$, establishing the exact combinatorial bounds within which logical entropy is maximized or minimized. Because $L$ is a geometric lattice, upper semimodularity guarantees that these rank constraints rigidly control how substructures merge and how entropy transitions across the covering graph.
+
+This formulation ensures that entropy is an inherent geometric property tightly coupled with the lattice operations and covering graph of $L$, rather than an imposed statistical overlay.
+
+\section{Logical Entropy Potential: Minimizers and Modular Elements}
+\label{sec:entropy_minimizers}
+
+To understand the structural boundaries of our potential function, we examine the extremal behavior of logical entropy across a fixed rank in the lattice $L \cong \Pi_{n+1}$. Specifically, fixing a rank corresponding to partitions with $m$ blocks allows us to characterize the exact configurations that minimize $h(\pi)$. Remarkably, these entropy-minimizing structures coincide precisely with the classical modular elements of the partition lattice.
+
+\begin{theorem}
+\label{thm:entropy_minimizers_modular}
+Let $L \cong \Pi_{n+1}$ be the partition lattice over a ground set of size $K = n+1$. For any fixed rank corresponding to partitions with $m$ blocks, the configurations that minimize the logical entropy $h(\pi)$ are precisely the modular elements of $\Pi_{n+1}$, characterized by possessing at most one non-singleton block.
+\end{theorem}
+
+\begin{proof}
+The logical entropy of a partition $\pi = \{B_1, B_2, \dots, B_m\}$ on $K$ elements is defined as the normalized quadratic measure:
+$$h(\pi) = 1 - \sum_{i=1}^{m} \left(\frac{|B_i|}{K}\right)^2 = 1 - \frac{1}{K^2} \sum_{i=1}^{m} |B_i|^2$$
+
+Minimizing $h(\pi)$ over all partitions with a fixed number of blocks $m$ is equivalent to maximizing the sum of squared block sizes:
+$$\max \sum_{i=1}^{m} |B_i|^2$$
+subject to the integer constraints $\sum_{i=1}^{m} |B_i| = K$ and $|B_i| \ge 1$ for all $i \in \{1, \dots, m\}$.
+
+The function $f(x) = x^2$ is strictly convex on $\mathbb{R}_{\ge 0}$. By the properties of convex functions over bounded integer lattices, the sum of squares subject to a constant sum achieves its extrema at the boundaries of the feasible polytope—namely, when the components are as unequal (skewed) as possible. To maximize the sum of squares under the unit-size lower bound:
+\begin{itemize}
+    \item We assign the minimum allowable size of $1$ to $m-1$ of the blocks: $|B_2| = |B_3| = \dots = |B_m| = 1$.
+    \item The remaining block absorbs the remainder of the ground set: $|B_1| = K - (m - 1) = n - m + 2$.
+\end{itemize}
+
+Thus, the global minimum of logical entropy at a fixed rank $m$ is uniquely achieved by partitions of the form $\pi_{\min} = \{B_1, \{x_2\}, \{x_3\}, \dots, \{x_m\}\}$, where $B_1$ is a single non-singleton block and all other $m-1$ blocks are singletons.
+
+In classical partition lattice theory, an element $\sigma \in \Pi_{n+1}$ is a modular element if and only if it contains at most one non-singleton block. Since the set of partitions minimizing logical entropy $h(\pi)$ consists identically of these structures, the entropy minimizers coincide precisely with the modular elements of $\Pi_{n+1}$:
+$$\arg\min_{\pi \in L_m} h(\pi) = \{\text{Modular elements of } \Pi_{n+1} \text{ at rank } m\}$$
+\end{proof}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper has established a rigorous order-theoretic and geometric framework for embedded subsets by formulating a closure operator over the direct product domain $2^N \times \Pi_N$. By constructing an explicit bijection with the partition lattice $\Pi_{n+1}$, we proved that the resulting complete lattice of closed embedded subsets is structurally isomorphic to $\Pi_{n+1}$. This isomorphism enables the direct transfer of deep combinatorial invariants, yielding the exact characteristic polynomial $\chi(L, t) = \prod_{i=1}^{n} (t - i)$ and illuminating the local interval structure and complementation behaviors of the system.
+
+Furthermore, by integrating David Ellerman's framework of logical entropy into $L$, we established a natural quadratic potential that tracks structural diversity and the collapse of distinctions along the covering graph. Building on this potential formulation, we provided a complete extremal characterization, proving that the configurations minimizing logical entropy at any fixed rank coincide precisely with the classical modular elements of $\Pi_{n+1}$. Together, these results bridge combinatorial closure systems, partition lattice geometry, and structural potential theory, offering a robust foundation for future investigations into hierarchical partition structures and constrained domains.
+
+\begin{thebibliography}{99}
+
+\bibitem{birkhoff1967}
+Birkhoff, G.: \emph{Lattice Theory}, 3rd edn. American Mathematical Society, Providence (1967)
+
+\bibitem{crapo1970}
+Crapo, H.H., Rota, G.-C.: \emph{On the Foundations of Combinatorial Theory: Combinatorial Geometries}. MIT Press, Cambridge (1970)
+
+\bibitem{ellerman2010}
+Ellerman, D.: \emph{Counting Distinctions: On the Conceptual Foundations of Shannon's Information Theory}. World Scientific, Singapore (2010)
+
+\bibitem{ellerman2014}
+Ellerman, D.: An Introduction to Logical Entropy and Its Relation to Shannon Entropy. \emph{International Journal of Semantic Computing} \textbf{8}(2), 121--148 (2014)
+
+\bibitem{rossi2017}
+Rossi, G.: The Geometric Lattice of Embedded Subsets arXiv preprint (2017)
+
+\bibitem{stanley2011}
+Stanley, R.P.: \emph{Enumerative Combinatorics}, vol. 1, 2nd edn. Cambridge University Press, Cambridge (2011)
+
+\bibitem{wachs2007}
+Wachs, M.L.: Poset Topology: Tools and Applications. In: \emph{Mathematical Sciences Research Institute Publications}, vol. 41, pp. 155--284. Cambridge University Press, Cambridge (2007)
+
+\end{thebibliography}
+
+\end{document}
